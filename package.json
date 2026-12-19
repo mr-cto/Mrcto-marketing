@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "isomorphic-dompurify": "^2.25.0",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest"
+    "next": "^15.5.31",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "latest",

@@ -1,0 +1,9 @@
+import Script from "next/script";
+
+// Shared portfolio beacon (factscore.mrcto.ai/api/e), so traffic.mrcto.ai counts magic.mrcto.ai people beside the other
+// properties. No cookie; nothing is sent once a visitor declines in CookieConsent.
+const CODE = "/* Shared portfolio beacon (traffic.mrcto.ai). Same payload as the directories and mrcto.ai: a random id in localStorage (no cookie),\n   path, referrer cut to origin + path; one page_view per URL path (client-side route changes included); a[data-act] clicks as outbound_click. */\n(function (site) {\n  var E = 'https://factscore.mrcto.ai/api/e', last = '', first = true;\n  function send(name, meta) { try {\n    if (!/^https?:$/.test(location.protocol) || !navigator.sendBeacon) return;\n    var c = localStorage.getItem(\"cookie-consent\"); if (c && JSON.parse(c).accepted === false) return;\n    var id = localStorage.getItem('fs_sid'); if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('fs_sid', id); }\n    navigator.sendBeacon(E, new Blob([JSON.stringify({ name: name, sid: id, site: site, path: location.pathname, meta: meta || {} })], { type: 'text/plain' }));\n  } catch (x) {} }\n  function view() { if (location.pathname === last) return; last = location.pathname; var m = {};\n    if (first && document.referrer) { try { var u = new URL(document.referrer); m.referrer = (u.origin + u.pathname).slice(0, 200); } catch (x) {} }\n    first = false; send('page_view', m); }\n  view(); setInterval(view, 1000);\n  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[data-act]');\n    if (a) send('outbound_click', { act: a.getAttribute('data-act') || '', id: a.getAttribute('data-id') || '' }); }, true);\n})(\"magic\");";
+
+export default function PortfolioBeacon() {
+  return <Script id="portfolio-beacon" strategy="afterInteractive">{CODE}</Script>;
+}

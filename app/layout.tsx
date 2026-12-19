@@ -4,6 +4,7 @@ import GhibliNav from "../components/GhibliNav";
 import GhibliFooter from "../components/GhibliFooter";
 import GhibliChatWidget from "../components/GhibliChatWidget";
 import CookieConsent from "../components/CookieConsent";
+import PortfolioBeacon from "../components/PortfolioBeacon";
 
 export const metadata = {
   title: "AI Magic - Transform Your Organization",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <GhibliFooter />
         <GhibliChatWidget />
         <CookieConsent />
+        <PortfolioBeacon />
       </body>
     </html>
   );
